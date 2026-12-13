@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shinri Trial – Sunucuya Bağlan</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14161a;color:#e8eaed;font-family:system-ui,sans-serif}
+  .card{max-width:420px;padding:28px;border-radius:14px;background:#1e2127;text-align:center}
+  a.btn{display:inline-block;margin:8px 4px;padding:10px 18px;border-radius:8px;background:#2ecc71;color:#08130c;font-weight:600;text-decoration:none}
+  a.alt{background:#3a3f48;color:#e8eaed}
+  code{background:#0e1013;padding:3px 8px;border-radius:6px}
+  small{color:#9aa0a6}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2 id="title">Garry's Mod başlatılıyor…</h2>
+  <p id="msg">Tarayıcı izin isterse <b>Steam'i aç</b> seçeneğine tıklayın.</p>
+  <div id="links"></div>
+  <p><small id="manual"></small></p>
+</div>
+<script>
+  // Kullanım: connect.html?ip=170.168.204.67:27066
+  var ip = new URLSearchParams(location.search).get("ip") || "";
+  // Yalnızca "host:port" biçimine izin ver (başka bir adrese yönlendirme yapılamasın)
+  if (!/^[\w.\-]+:\d{2,5}$/.test(ip)) {
+    document.getElementById("title").textContent = "Geçersiz sunucu adresi";
+    document.getElementById("msg").textContent = "Lütfen Discord'daki butondan tekrar deneyin.";
+  } else {
+    var steam = "steam://connect/" + ip;
+    var run = "steam://run/4000//+connect%20" + encodeURIComponent(ip);
+    document.getElementById("links").innerHTML =
+      '<a class="btn" href="' + steam + '">▶ Sunucuya Bağlan</a>' +
+      '<a class="btn alt" href="' + run + '">GMod\'u sıfırdan başlat</a>';
+    document.getElementById("manual").innerHTML =
+      "Olmazsa GMod konsoluna şunu yazın: <code>connect " + ip + "</code>";
+    setTimeout(function () { location.href = steam; }, 300);
+  }
+</script>
+</body>
+</html>
